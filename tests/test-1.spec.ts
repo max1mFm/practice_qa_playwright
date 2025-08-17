@@ -1,0 +1,35 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://demo.learnwebdriverio.com/');
+  await page.getByRole('link', { name: ' Sign in' }).click();
+  await page.getByRole('textbox', { name: 'Password' }).click();
+  await page.getByRole('textbox', { name: 'Password' }).fill('3123123');
+  await page.getByRole('textbox', { name: 'Email' }).fill('іваів2@gmail.com12');;
+  await page.getByRole('textbox', { name: 'Username' }).click();
+  await page.getByRole('textbox', { name: 'Username' }).fill('TestMar');
+  await page.getByRole('button', { name: 'Sign up' }).click();
+  await page.getByRole('link', { name: '  New Article' }).click();
+  await page.getByRole('textbox', { name: 'Article Title' }).click();
+  await page.getByRole('textbox', { name: 'Article Title' }).fill('Ghbb');
+  await page.getByRole('textbox', { name: 'What\'s this article about?' }).click();
+  await page.getByRole('textbox', { name: 'What\'s this article about?' }).fill('SSSS');
+  await page.locator('.v-note-edit').click();
+  await page.getByRole('textbox', { name: 'Write your article (in' }).fill('Test by test');
+  await page.getByTitle('粗体 (ctrl+b)').click();
+  await page.getByTitle('斜体 (ctrl+i)').click();
+  await page.getByTitle('标题 (ctrl+h)').click();
+  await page.locator('form div').filter({ hasText: '一级标题 二级标题 三级标题 四级标题 五级标题 六级标题' }).nth(2).click();
+  await page.getByTitle('粗体 (ctrl+b)').click();
+  await page.getByRole('textbox', { name: 'Write your article (in' }).dblclick();
+  await page.getByTitle('粗体 (ctrl+b)').click();
+  await page.getByRole('textbox', { name: 'Write your article (in' }).click();
+  await page.locator('form div').filter({ hasText: '一级标题 二级标题 三级标题 四级标题 五级标题 六级标题' }).nth(2).click();
+  await page.getByTitle('下划线 (ctrl+u)').click();
+  await page.getByTitle('### ', { exact: true }).click();
+  await page.getByTitle('中划线 (ctrl+shift+d)').click();
+  await page.getByRole('button', { name: 'Publish Article' }).click();
+  await page.getByRole('link', { name: 'Home' }).click();
+  await page.locator('.btn').first().click();
+  await page.locator('.btn').first().click();
+});

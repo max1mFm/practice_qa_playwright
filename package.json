@@ -1,0 +1,15 @@
+{
+  "name": "qa-practice-playwright",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "author": "Maxim",
+  "license": "ISC",
+  "description": "",
+  "dependencies": "",
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.16",
+    "is-even-check-new": "^1.0.1"
+  }
+}
